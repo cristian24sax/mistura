@@ -198,12 +198,12 @@ function App() {
           <ParticipantForm onAddParticipant={addParticipant} />
 
           {/* List */}
-          <div className="bg-white/60 backdrop-blur-md rounded-3xl p-8 shadow-xl border border-white/50">
+          <div className="bg-white/60 backdrop-blur-md rounded-3xl p-6 shadow-xl border border-white/50">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold text-slate-800">
+              <h2 className="text-xl lg:text-2xl font-bold text-slate-800">
                 Lista de Familias
               </h2>
-              <div className="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-semibold">
+              <div className="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-xs lg:text-sm font-semibold">
                 {participants.length} Confirmados
               </div>
             </div>

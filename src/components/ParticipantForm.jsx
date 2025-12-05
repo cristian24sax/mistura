@@ -35,7 +35,7 @@ export default function ParticipantForm({ onAddParticipant }) {
                <label className="block text-sm font-medium text-slate-600">Familia</label>
                <input
                   type="text"
-                  placeholder="Familia Pérez"
+                  placeholder="Ingresar Familia"
                   value={formData.familyName}
                   onChange={(e) => setFormData({ ...formData, familyName: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all bg-white/50"
@@ -49,7 +49,7 @@ export default function ParticipantForm({ onAddParticipant }) {
                <input
                   type="number"
                   min="1"
-                  placeholder="4"
+                  placeholder="Ingresar numero de intregrantes"
                   value={formData.membersCount}
                   onChange={(e) => setFormData({ ...formData, membersCount: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all bg-white/50"
@@ -62,7 +62,7 @@ export default function ParticipantForm({ onAddParticipant }) {
                </label>
                <input
                   type="text"
-                  placeholder="Lasaña"
+                  placeholder="Ingresar plato"
                   value={formData.dish}
                   onChange={(e) => setFormData({ ...formData, dish: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all bg-white/50"

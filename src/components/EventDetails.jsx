@@ -11,12 +11,12 @@ export default function EventDetails({ eventDetails }) {
          <div className="flex flex-row md:flex-row justify-center items-center gap-4 md:gap-8 text-slate-600">
             <div className="flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100">
                <Calendar className="text-indigo-600" size={15} />
-               <span className="font-semibold text-lg">{eventDetails.date || 'Fecha pendiente'}</span>
+               <span className="font-semibold text-xs xl:text-sm">{eventDetails.date || 'Fecha pendiente'}</span>
             </div>
 
             <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-full border border-purple-100">
                <Clock className="text-purple-600" size={15} />
-               <span className="font-semibold text-lg">{eventDetails.time || 'Hora pendiente'}</span>
+               <span className="font-semibold text-xs xl:text-sm">{eventDetails.time || 'Hora pendiente'}</span>
             </div>
          </div>
       </div>

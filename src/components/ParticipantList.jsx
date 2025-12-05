@@ -36,7 +36,7 @@ export default function ParticipantList({ participants, onDeleteParticipant }) {
                   <div className="flex items-center gap-2 text-slate-600">
                      <Users size={16} className="text-indigo-500" />
                      <span className="font-medium">{p.membersCount}</span>
-                     <span className="text-sm text-slate-400">integrantes</span>
+                     <span className="text-xs text-slate-400 lg:text-sm">integrantes</span>
                   </div>
 
                   <div className="flex items-center gap-2 text-slate-600">
