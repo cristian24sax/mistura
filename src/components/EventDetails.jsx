@@ -1,24 +1,5 @@
-import React from 'react';
-import { MapPin, Calendar, Clock } from 'lucide-react';
+import { Calendar, Clock, MapPin } from 'lucide-react';
 
 export default function EventDetails({ eventDetails }) {
-   return (
-      <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-5 mb-8 border border-white/20 text-center">
-         <h2 className="text-3xl font-extrabold text-slate-800 mb-6 tracking-tight">
-            {eventDetails.location || 'Ubicación por definir'}
-         </h2>
-
-         <div className="flex flex-row md:flex-row justify-center items-center gap-4 md:gap-8 text-slate-600">
-            <div className="flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100">
-               <Calendar className="text-indigo-600" size={15} />
-               <span className="font-semibold text-xs xl:text-sm">{eventDetails.date || 'Fecha pendiente'}</span>
-            </div>
-
-            <div className="flex items-center gap-2 bg-purple-50 px-4 py-2 rounded-full border border-purple-100">
-               <Clock className="text-purple-600" size={15} />
-               <span className="font-semibold text-xs xl:text-sm">{eventDetails.time || 'Hora pendiente'}</span>
-            </div>
-         </div>
-      </div>
-   );
+  return <div className="mb-8 rounded-3xl border border-white/80 bg-white/80 p-6 text-center shadow-xl backdrop-blur-sm"><div className="mb-5 flex items-center justify-center gap-2 text-2xl font-black text-slate-900"><MapPin className="text-emerald-600" size={24} />{eventDetails.location || 'Ubicación por definir'}</div><div className="flex flex-wrap justify-center gap-3 text-slate-600"><span className="flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-semibold"><Calendar className="text-indigo-600" size={16} />{eventDetails.date || 'Fecha pendiente'}</span><span className="flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-4 py-2 text-sm font-semibold"><Clock className="text-purple-600" size={16} />{eventDetails.time || 'Hora pendiente'}</span></div></div>;
 }

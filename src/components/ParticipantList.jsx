@@ -1,51 +1,6 @@
-import React from 'react';
-import { Users, Utensils, Trash2 } from 'lucide-react';
+import { GlassWater, Trash2, Users, Utensils } from 'lucide-react';
 
 export default function ParticipantList({ participants, onDeleteParticipant }) {
-   if (participants.length === 0) {
-      return (
-         <div className="text-center py-12 bg-white/50 rounded-2xl border border-dashed border-slate-300">
-            <p className="text-slate-500 text-lg">Aún no hay familias agregadas.</p>
-            <p className="text-slate-400 text-sm">¡Sé el primero en unirte!</p>
-         </div>
-      );
-   }
-
-   return (
-      <div className="grid grid-cols-1 gap-4">
-         {participants.map((p) => (
-            <div key={p.id} className="group bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 relative overflow-hidden">
-               <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button
-                     onClick={() => onDeleteParticipant(p.id)}
-                     className="text-slate-400 hover:text-red-500 transition-colors"
-                  >
-                     <Trash2 size={18} />
-                  </button>
-               </div>
-
-               <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-lg">
-                     {/* Safety check for familyName */}
-                     {p.familyName ? p.familyName.charAt(0).toUpperCase() : '?'}
-                  </div>
-                  <h3 className="font-bold text-lg text-slate-800">{p.familyName || 'Familia sin nombre'}</h3>
-               </div>
-
-               <div className="space-y-3">
-                  <div className="flex items-center gap-2 text-slate-600">
-                     <Users size={16} className="text-indigo-500" />
-                     <span className="font-medium">{p.membersCount}</span>
-                     <span className="text-xs text-slate-400 lg:text-sm">integrantes</span>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-slate-600">
-                     <Utensils size={16} className="text-emerald-500" />
-                     <span className="font-medium">{p.dish}</span>
-                  </div>
-               </div>
-            </div>
-         ))}
-      </div>
-   );
+  if (participants.length === 0) return <div className="rounded-2xl border border-dashed border-slate-300 bg-white/50 py-12 text-center"><p className="text-lg text-slate-500">Aún no hay familias agregadas.</p><p className="text-sm text-slate-400">¡Sé el primero en unirte!</p></div>;
+  return <div className="grid gap-4">{participants.map((participant) => <article key={participant.id} className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:shadow-lg"><button aria-label={`Eliminar a ${participant.familyName}`} onClick={() => onDeleteParticipant(participant.id)} className="absolute right-4 top-4 text-slate-300 transition hover:text-red-500"><Trash2 size={18} /></button><div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-700">{participant.familyName?.charAt(0).toUpperCase() || '?'}</div><div><h3 className="font-bold text-slate-900">{participant.familyName || 'Familia sin nombre'}</h3><span className="text-xs font-semibold text-slate-500">Aporte para compartir</span></div></div><div className="mt-4 grid gap-2 text-sm text-slate-600 sm:grid-cols-3"><span className="flex items-center gap-2"><Users size={16} className="text-emerald-600" />{participant.membersCount} integrantes</span><span className="flex items-center gap-2"><Utensils size={16} className="text-amber-600" />{participant.dish}</span><span className="flex items-center gap-2"><GlassWater size={16} className="text-sky-600" />{participant.beverage}</span></div></article>)}</div>;
 }

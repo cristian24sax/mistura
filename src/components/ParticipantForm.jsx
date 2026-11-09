@@ -1,83 +1,30 @@
-import React, { useState } from 'react';
-import { Users, Utensils, PlusCircle } from 'lucide-react';
+import { useState } from 'react';
+import { GlassWater, PlusCircle, Users, Utensils } from 'lucide-react';
+
+const initialForm = { familyName: '', membersCount: '', dish: '', beverage: '' };
 
 export default function ParticipantForm({ onAddParticipant }) {
-   const [formData, setFormData] = useState({
-      familyName: '',
-      membersCount: '',
-      dish: ''
-   });
+  const [formData, setFormData] = useState(initialForm);
+  const [validation, setValidation] = useState('');
 
-   const handleSubmit = (e) => {
-      e.preventDefault();
-      if (!formData.familyName || !formData.dish) return;
+  function update(field, value) { setFormData((current) => ({ ...current, [field]: value })); }
 
-      onAddParticipant({
-         ...formData,
-         id: Date.now(),
-         membersCount: parseInt(formData.membersCount) || 1
-      });
+  function handleSubmit(event) {
+    event.preventDefault();
+    if (!formData.familyName.trim() || !formData.dish.trim() || !formData.beverage.trim()) {
+      setValidation('Completa la familia, el aporte y la bebida.');
+      return;
+    }
+    onAddParticipant({
+      familyName: formData.familyName.trim(),
+      membersCount: Math.max(1, Number(formData.membersCount) || 1),
+      dish: formData.dish.trim(),
+      beverage: formData.beverage.trim(),
+      preference: '',
+    });
+    setFormData(initialForm);
+    setValidation('');
+  }
 
-      setFormData({ familyName: '', membersCount: '', dish: '' });
-   };
-
-   return (
-      <div className="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 mb-8 border border-white/20">
-         <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
-            <span className="bg-emerald-100 p-2 rounded-lg text-emerald-600">
-               <PlusCircle size={24} />
-            </span>
-            Agregar Familia
-         </h2>
-
-         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-            <div className="md:col-span-1 space-y-2">
-               <label className="block text-sm font-medium text-slate-600">Familia</label>
-               <input
-                  type="text"
-                  placeholder="Ingresar Familia"
-                  value={formData.familyName}
-                  onChange={(e) => setFormData({ ...formData, familyName: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all bg-white/50"
-               />
-            </div>
-
-            <div className="md:col-span-1 space-y-2">
-               <label className="block text-sm font-medium text-slate-600 flex items-center gap-1">
-                  <Users size={14} /> Integrantes
-               </label>
-               <input
-                  type="number"
-                  min="1"
-                  placeholder="Ingresar numero de intregrantes"
-                  value={formData.membersCount}
-                  onChange={(e) => setFormData({ ...formData, membersCount: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all bg-white/50"
-               />
-            </div>
-
-            <div className="md:col-span-1 space-y-2">
-               <label className="block text-sm font-medium text-slate-600 flex items-center gap-1">
-                  <Utensils size={14} /> Plato
-               </label>
-               <input
-                  type="text"
-                  placeholder="Ingresar plato"
-                  value={formData.dish}
-                  onChange={(e) => setFormData({ ...formData, dish: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all bg-white/50"
-               />
-            </div>
-
-            <div className="md:col-span-1">
-               <button
-                  type="submit"
-                  className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl transition-all transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-emerald-200"
-               >
-                  Agregar
-               </button>
-            </div>
-         </form>
-      </div>
-   );
+  return <div className="mb-8 rounded-3xl border border-white/80 bg-white/85 p-6 shadow-xl backdrop-blur-sm"><h2 className="mb-2 flex items-center gap-2 text-2xl font-bold text-slate-900"><span className="rounded-xl bg-emerald-100 p-2 text-emerald-700"><PlusCircle size={24} /></span>Registrar familia</h2><p className="mb-6 text-sm text-slate-500">Indica qué aporte y bebida llevará tu familia al buffet.</p><form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4"><label className="space-y-2 text-sm font-semibold text-slate-600">Familia<input value={formData.familyName} onChange={(event) => update('familyName', event.target.value)} placeholder="Ej. Familia Pérez" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label><label className="space-y-2 text-sm font-semibold text-slate-600"><span className="flex items-center gap-1"><Users size={15} />Integrantes</span><input type="number" min="1" value={formData.membersCount} onChange={(event) => update('membersCount', event.target.value)} placeholder="Cantidad" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label><label className="space-y-2 text-sm font-semibold text-slate-600"><span className="flex items-center gap-1"><Utensils size={15} />Aporte o plato</span><input value={formData.dish} onChange={(event) => update('dish', event.target.value)} placeholder="Ej. Causa rellena" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label><label className="space-y-2 text-sm font-semibold text-slate-600"><span className="flex items-center gap-1"><GlassWater size={15} />Bebida</span><input value={formData.beverage} onChange={(event) => update('beverage', event.target.value)} placeholder="Ej. Chicha morada" className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" /></label><div className="flex flex-col justify-end md:col-span-2 lg:col-span-4"><button type="submit" className="w-full rounded-xl bg-emerald-700 px-6 py-3 font-bold text-white shadow-lg shadow-emerald-200 transition hover:bg-emerald-800">Agregar al buffet</button></div></form>{validation && <p className="mt-3 text-sm font-medium text-red-600">{validation}</p>}</div>;
 }
